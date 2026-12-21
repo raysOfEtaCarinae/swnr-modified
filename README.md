@@ -7,6 +7,8 @@
 
 A comprehensive Foundry VTT system for Stars Without Number Revised and the Kevin Crawford suite of games including Worlds Without Number (WWN), Cities Without Number (CWN), and Ashes Without Number (AWN).
 
+*This is a modified version of [wintersleepAI's system](https://github.com/wintersleepAI/swnr) for personal use only. It will not keep up-to-date with the original system nor will it be supported long-term.*
+
 ## Game Support
 
 - **Stars Without Number (SWN)** - Full support for space opera adventures
