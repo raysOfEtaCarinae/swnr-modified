@@ -1,8 +1,8 @@
 {
   "id": "swnr",
-  "title": "Systems Without Number (Stars, Cities, Worlds, and Ashes)",
-  "description": "The Stars, Cities, Worlds, and Ashes Without Number System for FoundryVTT!",
-  "version": "2.3.5",
+  "title": "[Modified] Systems Without Number (Stars, Cities, Worlds, and Ashes)",
+  "description": "A modified version of wintersleepAI's Stars, Cities, Worlds, and Ashes Without Number System for FoundryVTT!",
+  "version": "3.0.0",
   "authors": [
     {
       "name": "wintersleepAI",
@@ -14,7 +14,10 @@
     {
       "name": "Badgkat",
       "discord": "badgkat"
-    }
+    },
+    {
+      "name": "raysOfEtaCarinae"
+	}
   ],
   "documentTypes": {
     "Actor": {
@@ -88,10 +91,10 @@
       "paths": ["css", "lang", "templates"]
     }
   },
-  "url": "https://github.com/wintersleepAI/swnr",
+  "url": "https://github.com/raysOfEtaCarinae/swnr-modified",
   "license": "LICENSE.txt",
   "readme": "README.md",
-  "bugs": "https://github.com/wintersleepAI/swnr/issues",
+  "bugs": "https://github.com/raysOfEtaCarinae/swnr-modified/issues",
   "changelog": "CHANGELOG.md",
   "media": [
     {
@@ -114,7 +117,6 @@
     }
   ],
   "packs": [
-
     {
       "name": "cwn-actors",
       "label": "Cwn actors",
@@ -274,7 +276,7 @@
     }
   ],
   "socket": false,
-  "manifest": "https://github.com/wintersleepAI/swnr/releases/latest/download/system.json", 
+  "manifest": "https://github.com/raysOfEtaCarinae/swnr-modified/releases/latest/download/system.json", 
   "download": "",
   "background": "systems/swnr/assets/art/GrzegorzPedrycz_HEGEMON.webp",
   "grid": {
