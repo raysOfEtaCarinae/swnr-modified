@@ -240,6 +240,7 @@
     display: grid;
     grid-template-columns: min-content 1fr;
     grid-template-rows: 1fr 1fr;
+	padding: 0 auto;
 
     .increment-button {
       grid-column: 1;
@@ -254,5 +255,10 @@
       grid-row: 1 / -1;
       width: 40px;
     }
+  }
+
+  soak-display {
+    display: flex;
+	align-items: center;
   }
 }

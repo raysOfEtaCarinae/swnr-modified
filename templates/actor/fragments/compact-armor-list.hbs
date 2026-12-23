@@ -41,14 +41,35 @@
     </div>
     <div class="item-qty item-prop">
       {{item.system.ac}}
-      {{#if gameSettings.useCWNArmor}}
-      / {{item.system.meleeAc}}
-      {{#if (ne item.system.soak 0)}}
-      ({{item.system.soak.value}}/{{item.system.soak.max}})
-      {{/if}}
+      {{#if ../gameSettings.useCWNArmor}}
+        / {{item.system.meleeAc}}
+        <a
+          class="increment-button"
+		  style="margin-left: 6px;"
+          data-action="itemSetValue"
+          data-path="system.soak.value"
+          data-value="{{item.system.soak.max}}"
+          data-type="number"
+        ><i class="fas fa-retweet"></i></a>
+        <soak-display>
+          <a
+            class="increment-button"
+            data-action="itemAddValue"
+            data-path="system.soak.value"
+            data-value="1"
+          ><i class="fas fa-plus"></i></a>
+          <a
+            class="increment-button"
+			style="margin-right: auto;"
+            data-action="itemAddValue"
+            data-path="system.soak.value"
+            data-value="-1"
+          ><i class="fas fa-minus"></i></a>
+          <span>({{item.system.soak.value}}/{{item.system.soak.max}})</span>
+        </soak-display>
       {{/if}}
     </div>
-    <div class='item-controls-small'>
+    <div class='item-controls-small' style="flex-basis: 30px;">
       <a class='item-control item-edit' title='{{localize "DOCUMENT.Update" type=' Item'}}' data-action='viewDoc'>
         <i class='fas fa-edit'></i>
       </a>
