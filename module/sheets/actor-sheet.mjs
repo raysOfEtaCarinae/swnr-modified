@@ -664,6 +664,7 @@ export class SWNActorSheet extends SWNBaseSheet {
   async _onItemInputChange(event) {
     const id = event.target.closest(".item").dataset.itemId;
     const item = this.actor.items.get(id);
+    if (!item) return;
 
     const path = event.target.dataset.path;
     const type = event.target.type;
@@ -1780,6 +1781,7 @@ export class SWNActorSheet extends SWNBaseSheet {
     event.preventDefault();
     const id = target.closest(".item").dataset.itemId;
     const item = this.actor.items.get(id);
+    if (!item) return;
 
     const dataset = target.dataset;
     const path = dataset.path;
