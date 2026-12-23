@@ -93,9 +93,12 @@
           </div>
 
           {{!-- Quantity  --}}
-          <div class="item-qty item-prop">
-            {{ item.system.quantity }}
-          </div>
+          <input
+            class="item-qty item-prop item-input-change"
+            type="number"
+            value="{{ item.system.quantity}}"
+            data-path="system.quantity"
+          >
 
           {{!-- empties  --}}
           <div class="item-qty item-prop">
