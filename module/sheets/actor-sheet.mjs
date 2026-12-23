@@ -67,6 +67,7 @@ export class SWNActorSheet extends SWNBaseSheet {
       toggleLanguageAdd: this._onToggleLanguageAdd,
       stressRoll: this._onStressRoll,
       modStress: this._onModStress,
+      itemAddValue: this._onItemAddValue,
     },
     // Custom property that's merged into `this.options`
     dragDrop: [{ dragSelector: '[data-drag]', dropSelector: null }],
@@ -1775,4 +1776,16 @@ export class SWNActorSheet extends SWNBaseSheet {
     this.actor.system.modStress();
   }
 
+  static async _onItemAddValue(event, target) {
+    event.preventDefault();
+    const id = target.closest(".item").dataset.itemId;
+    const item = this.actor.items.get(id);
+
+    const dataset = target.dataset;
+    const path = dataset.path;
+    const value = Number(dataset.value);
+    const current = path.split(".").reduce((acc, key) => acc?.[key], item);
+    if (!current) return;
+    item.update({ [path]: current + value });
+  }
 }
