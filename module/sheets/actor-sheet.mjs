@@ -549,6 +549,9 @@ export class SWNActorSheet extends SWNBaseSheet {
     this.element.querySelectorAll(".power-prepared-icon").forEach((d) =>
       d.addEventListener('click', this._onPowerPreparedToggle.bind(this)));
 
+    this.element.querySelectorAll(".item-input-change").forEach((d) =>
+      d.addEventListener('change', this._onItemInputChange.bind(this)));
+
     // Handle temp modifier inputs (header and powers)
     this.element.querySelectorAll('.pool-temp-modifier[data-path]')
       .forEach((el) => {
@@ -655,6 +658,16 @@ export class SWNActorSheet extends SWNBaseSheet {
     const value = event.target.value;
     const id = event.target.dataset.itemId;
     await this.actor.items.get(id).update({ "system.location": value });
+  }
+
+  async _onItemInputChange(event) {
+    const id = event.target.closest(".item").dataset.itemId;
+    const item = this.actor.items.get(id);
+
+    const path = event.target.dataset.path;
+    const type = event.target.type;
+    const value = (type === "number") ? Number(event.target.value) : event.target.value;
+    item.update({[path]: value });
   }
 
   /**************
