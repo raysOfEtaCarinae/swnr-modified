@@ -67,6 +67,7 @@ export class SWNActorSheet extends SWNBaseSheet {
       toggleLanguageAdd: this._onToggleLanguageAdd,
       stressRoll: this._onStressRoll,
       modStress: this._onModStress,
+      itemAddValue: this._onItemAddValue,
     },
     // Custom property that's merged into `this.options`
     dragDrop: [{ dragSelector: '[data-drag]', dropSelector: null }],
@@ -549,6 +550,9 @@ export class SWNActorSheet extends SWNBaseSheet {
     this.element.querySelectorAll(".power-prepared-icon").forEach((d) =>
       d.addEventListener('click', this._onPowerPreparedToggle.bind(this)));
 
+    this.element.querySelectorAll(".item-input-change").forEach((d) =>
+      d.addEventListener('change', this._onItemInputChange.bind(this)));
+
     // Handle temp modifier inputs (header and powers)
     this.element.querySelectorAll('.pool-temp-modifier[data-path]')
       .forEach((el) => {
@@ -655,6 +659,17 @@ export class SWNActorSheet extends SWNBaseSheet {
     const value = event.target.value;
     const id = event.target.dataset.itemId;
     await this.actor.items.get(id).update({ "system.location": value });
+  }
+
+  async _onItemInputChange(event) {
+    const id = event.target.closest(".item").dataset.itemId;
+    const item = this.actor.items.get(id);
+    if (!item) return;
+
+    const path = event.target.dataset.path;
+    const type = event.target.type;
+    const value = (type === "number") ? Number(event.target.value) : event.target.value;
+    item.update({[path]: value });
   }
 
   /**************
@@ -1762,4 +1777,17 @@ export class SWNActorSheet extends SWNBaseSheet {
     this.actor.system.modStress();
   }
 
+  static async _onItemAddValue(event, target) {
+    event.preventDefault();
+    const id = target.closest(".item").dataset.itemId;
+    const item = this.actor.items.get(id);
+    if (!item) return;
+
+    const dataset = target.dataset;
+    const path = dataset.path;
+    const value = Number(dataset.value);
+    const current = path.split(".").reduce((acc, key) => acc?.[key], item);
+    if (!current) return;
+    item.update({ [path]: current + value });
+  }
 }

@@ -1465,7 +1465,7 @@
   padding: 0 8px;
 }
 .swnr .item-qty {
-  flex: 0 1 40px;
+  flex: 0 1 72px;
   padding: 0 8px;
 }
 .swnr .item-dmg {
@@ -2145,4 +2145,21 @@
 }
 .swnr .resource-pools .pool-badge.has-toggle {
   padding-right: 1.25rem;
+}
+.swnr increment-wrapper {
+  display: grid;
+  grid-template-columns: min-content 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+.swnr increment-wrapper .increment-button {
+  grid-column: 1;
+  height: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.swnr increment-wrapper input {
+  grid-column: 2;
+  grid-row: 1/-1;
+  width: 40px;
 }

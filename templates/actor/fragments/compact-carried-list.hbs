@@ -36,11 +36,11 @@
                 />
               </a>
             </div>
-            <div>{{item.name}} 
-              {{#if (eq item.type "item")}}
-                {{#if (ne item.system.quantity 1)}}
-                  [{{ item.system.quantity }}]
-                {{/if}}
+            <div>
+              {{#if (gt item.system.quantity 1)}}
+                {{localize 'swnr.sheet.item-name-quantity' name=item.name quantity=item.system.quantity}}
+              {{else}}
+                {{item.name}}  
               {{/if}}
             </div>
           </div>

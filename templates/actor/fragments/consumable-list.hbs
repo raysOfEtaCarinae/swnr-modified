@@ -93,9 +93,30 @@
           </div>
 
           {{!-- Quantity  --}}
-          <div class="item-qty item-prop">
-            {{ item.system.quantity }}
-          </div>
+		  <increment-wrapper class="item-qty item-prop">
+              <a
+                class="increment-button"
+                data-action="itemAddValue"
+                data-path="system.quantity"
+                data-value="1"
+              >
+                <i class="fas fa-plus"></i>
+              </a>
+              <a
+                class="increment-button"
+                data-action="itemAddValue"
+                data-path="system.quantity"
+                data-value="-1"
+              >
+                <i class="fas fa-minus"></i>
+              </a>
+              <input
+                class="item-input-change item-prop"
+                type="number"
+                value="{{ item.system.quantity}}"
+                data-path="system.quantity"
+              >
+            </increment-wrapper>
 
           {{!-- empties  --}}
           <div class="item-qty item-prop">
