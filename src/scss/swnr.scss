@@ -235,4 +235,24 @@
   .resource-pools .pool-badge.has-toggle {
     padding-right: 1.25rem; // ~20px for 16px icon + spacing
   }
+
+  increment-wrapper {
+    display: grid;
+    grid-template-columns: min-content 1fr;
+    grid-template-rows: 1fr 1fr;
+
+    .increment-button {
+      grid-column: 1;
+      height: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    input {
+      grid-column: 2;
+      grid-row: 1 / -1;
+      width: 40px;
+    }
+  }
 }
