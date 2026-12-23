@@ -41,13 +41,13 @@
             data-value="1"
           ><i class="fas fa-plus"></i></a>
           <a
-            style="margin-right: 4px; margin-left: -1px;"
+            style="margin-right: auto; margin-left: -1px;"
             class="increment-button"
             data-action="addValue"
             data-path="system.health.value"
             data-value="-1"
           ><i class="fas fa-minus"></i></a>
-          <p>HP</p>
+          <p style="margin-right: 4px;">HP</p>
           <input
             type='text'
             name='system.health.value'
@@ -71,23 +71,38 @@
     <div class="resource-bar"><!-- The character strain bar -->
       <div style="width:{{system.systemStrain.percentage}}%" class="strain-fill"></div>
         <div class="text">
-          SS
-            <input
-              type='text'
-              name='system.systemStrain.value'
-              value='{{system.systemStrain.value}}'
-              data-dtype='Number'
-              class='nested-field short-field align-right current-value'
-            />
+            <a
+            style="margin-left: 6px; margin-right: -1px;"
+            class="increment-button"
+            data-action="addValue"
+            data-path="system.systemStrain.value"
+            data-value="1"
+          ><i class="fas fa-plus"></i></a>
+          <a
+            style="margin-right: auto; margin-left: -1px;"
+            class="increment-button"
+            data-action="addValue"
+            data-path="system.systemStrain.value"
+            data-value="-1"
+          ><i class="fas fa-minus"></i></a>
+          <p style="margin-right: 4px;">SS</p>
+          <input
+            type='text'
+            name='system.systemStrain.value'
+            value='{{system.systemStrain.value}}'
+            data-dtype='Number'
+            class='nested-field short-field align-right current-value'
+          />
           <p>/</p>
-            <input
-              type='text'
-              name='system.systemStrain.max'
-              value='{{system.systemStrain.max}}'
-              data-dtype='Number'
-              class='nested-field short-field readonly'
-              readonly
-            />
+          <input
+            type='text'
+            name='system.systemStrain.max'
+            value='{{system.systemStrain.max}}'
+            data-dtype='Number'
+            class='nested-field short-field readonly'
+            style="margin-right: 6px;"
+            readonly
+          />
         </div>
     </div>
     {{/if}}
