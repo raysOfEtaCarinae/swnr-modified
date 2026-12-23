@@ -45,11 +45,12 @@
         / {{item.system.meleeAc}}
         <a
           class="increment-button"
-		  style="margin-left: 6px;"
+          style="margin-left: 6px;"
           data-action="itemSetValue"
           data-path="system.soak.value"
           data-value="{{item.system.soak.max}}"
           data-type="number"
+          title="Reset Armor Soak"
         ><i class="fas fa-retweet"></i></a>
         <soak-display>
           <a
@@ -60,7 +61,7 @@
           ><i class="fas fa-plus"></i></a>
           <a
             class="increment-button"
-			style="margin-right: auto;"
+            style="margin-right: auto;"
             data-action="itemAddValue"
             data-path="system.soak.value"
             data-value="-1"
