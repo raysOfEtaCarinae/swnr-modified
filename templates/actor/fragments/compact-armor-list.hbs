@@ -33,7 +33,11 @@
   <li data-item-id="{{item.id}}" data-document-class='Item' class="item flexrow flex-group-center">
     <div class="item-name">
       <input type="checkbox" data-action="toggleArmor" data-item-id="{{item.id}}" {{#if item.system.use}}checked{{/if}}>
-      {{item.name}}
+      {{#if (gt item.system.quantity 1)}}
+        {{localize 'swnr.sheet.item-name-quantity' name=item.name quantity=item.system.quantity}}
+      {{else}}
+        {{item.name}}  
+      {{/if}}
     </div>
     <div class="item-qty item-prop">
       {{item.system.ac}}

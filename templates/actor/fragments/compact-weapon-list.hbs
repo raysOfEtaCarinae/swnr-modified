@@ -33,7 +33,13 @@
             <img src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
           </a>
         </div>
-        <div>{{item.name}}</div>
+        <div>
+          {{#if (gt item.system.quantity 1)}}
+            {{localize 'swnr.sheet.item-name-quantity' name=item.name quantity=item.system.quantity}}
+          {{else}}
+            {{item.name}}  
+          {{/if}}
+        </div>
       </div>
 
       <!-- Damage Column -->
