@@ -1788,7 +1788,7 @@ export class SWNActorSheet extends SWNBaseSheet {
     const path = dataset.path;
     const value = Number(dataset.value);
     const current = path.split(".").reduce((acc, key) => acc?.[key], item);
-    if (!current) return;
+    if (current == null) return;
     item.update({ [path]: current + value });
   }
 
