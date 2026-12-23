@@ -1262,7 +1262,7 @@
   .swnr .profile-img > .resource-bar,
   .swnr .item-img > .resource-bar {
     width: max-content;
-    min-width: 80%;
+    min-width: 90%;
     max-width: 100%;
   }
 }
@@ -2155,6 +2155,7 @@
 .swnr increment-wrapper .increment-button {
   grid-column: 1;
   height: 16px;
+  width: min-content;
   display: flex;
   justify-content: center;
   align-items: center;
