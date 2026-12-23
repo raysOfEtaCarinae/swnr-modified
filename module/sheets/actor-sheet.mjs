@@ -68,6 +68,7 @@ export class SWNActorSheet extends SWNBaseSheet {
       stressRoll: this._onStressRoll,
       modStress: this._onModStress,
       itemAddValue: this._onItemAddValue,
+      itemSetValue: this._onItemSetValue,
     },
     // Custom property that's merged into `this.options`
     dragDrop: [{ dragSelector: '[data-drag]', dropSelector: null }],
@@ -1789,5 +1790,17 @@ export class SWNActorSheet extends SWNBaseSheet {
     const current = path.split(".").reduce((acc, key) => acc?.[key], item);
     if (!current) return;
     item.update({ [path]: current + value });
+  }
+
+  static async _onItemSetValue(event, target) {
+    event.preventDefault();
+    const id = target.closest(".item").dataset.itemId;
+    const item = this.actor.items.get(id);
+    if (!item) return;
+
+    const dataset = target.dataset;
+    const path = dataset.path;
+    const value = (dataset.type === "number") ? Number(dataset.value) : dataset.value;
+    item.update({ [path]: value });
   }
 }
