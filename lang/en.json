@@ -246,6 +246,9 @@
           },
           "heat": {
             "label": "Heat"
+          },
+		  "luck": {
+            "label": "Luck"
           }
         }
       },
