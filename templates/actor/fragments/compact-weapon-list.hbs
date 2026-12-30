@@ -37,17 +37,19 @@
           {{#if (gt item.system.quantity 1)}}
             {{localize 'swnr.sheet.item-name-quantity' name=item.name quantity=item.system.quantity}}
           {{else}}
-            {{item.name}}  
+            {{item.name}}
           {{/if}}
         </div>
       </div>
 
       <!-- Damage Column -->
       <div class="flex-group-center item-prop">
-        {{item.system.damage}} 
-         {{#if (and item.system.ammo (ne item.system.ammo.type "none"))}}
-           / {{item.system.ammo.value}}
-         {{/if}}
+        <p style="margin: 0;">{{item.system.damage}}</p>
+        <p style="margin: 0;">
+          {{#if (and item.system.ammo (ne item.system.ammo.type "none"))}}
+            {{item.system.ammo.value}}/{{item.system.ammo.max}}
+          {{/if}}
+        </p>
       </div>
 
       <!-- Controls -->
