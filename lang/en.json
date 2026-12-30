@@ -247,8 +247,11 @@
           "heat": {
             "label": "Heat"
           },
-		  "luck": {
+          "luck": {
             "label": "Luck"
+          },
+          "alienation": {
+            "label": "Alienation"
           }
         }
       },
