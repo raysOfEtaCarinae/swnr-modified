@@ -100,10 +100,14 @@ export default class SWNCharacter extends SWNActorBase {
       })
     });
 
-	schema.heat = SWNShared.requiredNumber(0);
-	schema.luck = new fields.SchemaField({
+    schema.heat = SWNShared.requiredNumber(0);
+    schema.luck = new fields.SchemaField({
       value: SWNShared.requiredNumber(0),
       max: SWNShared.requiredNumber(20),
+    });
+    schema.alienation = new fields.SchemaField({
+      value: SWNShared.requiredNumber(0),
+      max: SWNShared.requiredNumber(0),
     });
 
     return schema;
