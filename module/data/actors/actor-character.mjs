@@ -100,6 +100,8 @@ export default class SWNCharacter extends SWNActorBase {
       })
     });
 
+	schema.heat = SWNShared.requiredNumber(0);
+
     return schema;
   }
 

@@ -114,7 +114,7 @@
     <div class='header-fields'>
     <div class='resources grid grid-7col' style="gap: 4px;">
       
-      <div class='document-name grid-span-3 flex flexrow'><!-- Name -->
+      <div class='document-name grid-span-2 flex flexrow'><!-- Name -->
         <input
           name='name'
           type='text'
@@ -227,10 +227,11 @@
 
     
       {{#if (eq actor.type 'npc')}}
-      {{formGroup systemFields.species value=system.species localize=true widget=headerWidget}}
-      {{formGroup systemFields.homeworld value=system.homeworld localize=true widget=headerWidget}}
-
+        {{formGroup systemFields.species value=system.species localize=true widget=headerWidget}}
+        {{formGroup systemFields.homeworld value=system.homeworld localize=true widget=headerWidget}}
       {{/if}}
+
+	  {{formGroup systemFields.heat value=system.heat localize=true widget=headerWidget}}
 
       {{#if (eq gameSettings.showAccess true)}}
         {{formGroup systemFields.access value=system.access localize=true widget=headerWidget readonly=1}}
@@ -274,7 +275,7 @@
 
       {{#if (eq actor.type 'character')}}
       
-      <div class='resource flex-group-center grid-span-5' style="display: flex; align-items: center; justify-content: center; gap: 10px;"><!-- Saves -->
+      <div class='resource flex-group-center grid-span-4' style="display: flex; align-items: center; justify-content: center; gap: 10px;"><!-- Saves -->
         <div class="flex flexrow">
             <div class="save-throw-button" data-save-type="physical" data-action="rollSave">
               <i class="fas fa-dice-d20" style="margin-right:5px;"></i><p class="difficulty">v{{system.save.physical}}</p> 
@@ -289,12 +290,12 @@
               <p>&nbsp;{{localize 'swnr.sheet.saves.mental'}}</p>
             </div>
             {{#if (eq gameSettings.useHomebrewLuckSave true)}}
-            <div class="save-throw-button" data-save-type="luck" data-action="rollSave">
-              <i class="fas fa-dice-d20" style="margin-right:5px;"></i><p class="difficulty">v{{system.save.luck}}</p>
-              <p>&nbsp;{{localize 'swnr.sheet.saves.luck'}}</p>
-            </div>
+              <div class="save-throw-button" data-save-type="luck" data-action="rollSave">
+                <i class="fas fa-dice-d20" style="margin-right:5px;"></i><p class="difficulty">v{{system.save.luck}}</p>
+                <p>&nbsp;{{localize 'swnr.sheet.saves.luck'}}</p>
+              </div>
             {{else}}
-            <div></div>
+              <div></div>
             {{/if}}
         </div><!-- end grid -->
       </div><!-- end resource-group -->

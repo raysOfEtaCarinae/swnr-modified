@@ -243,6 +243,9 @@
           },
           "stress": {
             "label": "Stress"
+          },
+          "heat": {
+            "label": "Heat"
           }
         }
       },
@@ -1983,7 +1986,7 @@
         "run": "Run Program"
       },
       "tweaks": "Tweaks",
-	  "item-name-quantity": "{name} x{quantity}"
+      "item-name-quantity": "{name} x{quantity}"
     },
     "settings": {
       "damageRoll": "Auto Damage Roll",
