@@ -170,7 +170,7 @@ export default class SWNWeapon extends SWNBaseGearItem {
       burstFire,
       modifier,
       damageBonus,
-      effectiveSkillRank: skillMod < 0 ? -2 : skillMod,
+      effectiveSkillRank: skillMod < 0 ? -1 : skillMod,
       attackRollDie,
     };
     let hitExplainTip = "1d20 +burst +mod +CharAB +WpnAB +Stat +Skill";
@@ -425,11 +425,11 @@ export default class SWNWeapon extends SWNBaseGearItem {
       };
 
       const skill = this.resolveSkill(actor);
-      let skillMod = -2;
+      let skillMod = -1;
       if (skill) {
-        skillMod = skill?.system.rank < 0 ? -2 : skill.system.rank;
+        skillMod = skill?.system.rank < 0 ? -1 : skill.system.rank;
       } else {
-        ui.notifications?.info("No skill found, using -2. Unsetting remember.");
+        ui.notifications?.info("No skill found, using -1. Unsetting remember.");
         await this.parent.update({
           system: {
             remember: {
@@ -483,9 +483,9 @@ export default class SWNWeapon extends SWNBaseGearItem {
         const npcSkillMod = button.form.elements.skilled?.checked ? actor.system.skillBonus : 0;
         if (npcSkillMod) skillMod = npcSkillMod;
       } else if (skill) {
-        skillMod = skill.system.rank < 0 ? -2 : skill.system.rank;
+        skillMod = skill.system.rank < 0 ? -1 : skill.system.rank;
       } else {
-        skillMod = -2;
+        skillMod = -1;
       }
       // `statName` was resolved above (including the finesse second stat). When
       // the weapon is set to "ask" the dialog offers a stat select instead, and
@@ -499,7 +499,7 @@ export default class SWNWeapon extends SWNBaseGearItem {
       const stat = actor.system.stats?.[rollStatName] || {
         mod: 0,
       };
-      // 1d20 + attack bonus (PC plus weapon) + skill mod (-2 if untrained)
+      // 1d20 + attack bonus (PC plus weapon) + skill mod (-1 if untrained)
       // weapon dice + stat mod + skill if enabled or punch.
       // shock: damage + stat
       // const skill = actor.items.filter(w => w.)
@@ -557,7 +557,7 @@ export default class SWNWeapon extends SWNBaseGearItem {
    * gun carried aboard a car. The vehicle has no skills, attributes or attack
    * bonus, so the roll prompts for a shooter from the crew exactly as a vehicle
    * weapon does, where the personal-weapon dialog would find no skill and apply
-   * the untrained -2.
+   * the untrained -1.
    */
   async _rollFromVehicle() {
     const choice = await promptVehicleAttack(this.parent, {
