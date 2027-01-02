@@ -303,6 +303,9 @@
                 {{item.system.damage}}
               {{else if (eq ../type "armor")}}
                 {{item.system.ac}}
+                {{#if ../gameSettings.useCWNArmor}}
+                  / {{item.system.meleeAc}}
+                {{/if}}
               {{else}}
                 {{item.system.rollFormula}}
               {{/if}}
