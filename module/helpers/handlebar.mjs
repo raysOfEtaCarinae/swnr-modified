@@ -334,4 +334,8 @@ export function registerHandlebarHelpers() {
     return Object.keys(CONFIG.SWN.assetCategories)
         .find(key => CONFIG.SWN.assetCategories[key] === category);
   })
+
+  Handlebars.registerHelper("add", (a, b) => {
+    return a + b;
+  });
 }
