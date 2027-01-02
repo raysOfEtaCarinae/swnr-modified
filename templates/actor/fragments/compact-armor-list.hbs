@@ -40,9 +40,9 @@
       {{/if}}
     </div>
     <div class="item-qty item-prop">
-      {{item.system.ac}}
+      {{add item.system.ac @root.system.stats.dex.mod}}
       {{#if ../gameSettings.useCWNArmor}}
-        / {{item.system.meleeAc}}
+        / {{add item.system.meleeAc @root.system.stats.dex.mod}}
         <a
           class="increment-button"
           style="margin-left: 6px;"
